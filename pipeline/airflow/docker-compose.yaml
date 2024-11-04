@@ -67,7 +67,6 @@ x-airflow-common:
     AIRFLOW__SMTP__SMTP_USER: print.document.2@gmail.com
     AIRFLOW__SMTP__SMTP_PASSWORD: ${AIRFLOW__SMTP__SMTP_PASSWORD:?Set AIRFLOW__SMTP__SMTP_PASSWORD}
     AIRFLOW__SMTP__SMTP_MAIL_FROM: print.document.2@gmail.com
-    EMAIL_TO: girimanohar.v@gmail.com 
     AIRFLOW__SMTP__SMTP_STARTTLS: True # Use TLS if required
     AIRFLOW__SMTP__SMTP_SSL: False # Use SSL if required
     AIRFLOW__SMTP__SMTP_TIMEOUT: 30
