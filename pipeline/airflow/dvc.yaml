@@ -1,9 +1,9 @@
 stages:
   preprocess:
-    cmd: python src/dataapi.py data/raw/dataset.csv data/preprocessed
+    cmd: python src/dataapi.py data/raw/dataset.csv data/preprocessed/preprocess_data.ipynb
     deps:
     - data/raw/dataset.csv
-    - src/dataapi.py
+    - data/preprocessed/preprocess_data.ipynb
     outs:
     - data/preprocessed
   feature_engineering:
