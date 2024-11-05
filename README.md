@@ -6,6 +6,10 @@ The primary goal of this project is to improve stock price forecasting and predi
 ---
 ## DataPipeline Assignment Phase
 
+> Refer for [Airflow Pipeline README](https://github.com/IE7374-MachineLearningOperations/StockPricePrediction/blob/Manohar/pipeline/README.md)
+
+>Refer [All README files](https://github.com/IE7374-MachineLearningOperations/StockPricePrediction/tree/Manohar/Assignments_Submissions/DataPipeline%20Phase) 
+
 **Key Features:**
 - Airflow DAGs for data processing pipeline.
 - Correlation analysis and PCA for data insights and dimensionality reduction.
@@ -64,7 +68,7 @@ The primary goal of this project is to improve stock price forecasting and predi
 └── requirements.txt            # Python dependencies
 
 ```
-![Project Chart](assets/MLOps Group10 Diag.png)
+![Project Chart](https://github.com/IE7374-MachineLearningOperations/StockPricePrediction/blob/bf7526844544398e53ca528f30e883d1d87a493c/assets/MLOps%20Group10%20Diag.png)
 
 **Key Components:**
 - `data/`: Contains raw and processed datasets 
@@ -162,10 +166,10 @@ deactivate
 ---
 ## Reproducibility and Data Versioning
 
-We used **DVC (Data Version Control)** for reproducibility and files management.
+We used **DVC (Data Version Control)** for files management.
 
 ### DVC Setup
-1. **Initialize DVC** (already initialized in the repository):
+1. **Initialize DVC** (not required if already initialize):
    ```bash
    dvc init
    ```
@@ -180,12 +184,17 @@ We used **DVC (Data Version Control)** for reproducibility and files management.
    Data files are generated with `.dvc` files in the repository
 
 4. **Tracking New Data**
-   If new files are added, track them. Example:
+   If new files are added, to track them. Example:
    ```bash
    dvc add <file-path>
    dvc push
    ```
 5. **Our Project Bucket**
-![GCP Bucket](assets/gcpbucket.png)
+
+![GCP Bucket](https://github.com/IE7374-MachineLearningOperations/StockPricePrediction/blob/bf7526844544398e53ca528f30e883d1d87a493c/assets/gcpbucket.png)
 
 ---
+
+## License
+
+This project is licensed under the MIT License. See the 'LICENSE' file.
