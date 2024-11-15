@@ -295,3 +295,11 @@ pyrightconfig.json
 
 # End of https://www.toptal.com/developers/gitignore/api/python
 # pipeline/airflow/.env
+
+# Local credentials and Python caches
+.env
+application_default_credentials.json
+gcloud/
+service_key*.json
+striped-graph-*.json
+__pycache__/
