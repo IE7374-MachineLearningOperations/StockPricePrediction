@@ -51,6 +51,7 @@ x-airflow-common:
   # build: .
   environment:
     &airflow-common-env
+    AIRFLOW_PROJ_DIR: pipeline/airflow  ## TODO
     FRED_API_KEY: ${FRED_API_KEY:?Set FRED_API_KEY}
     AIRFLOW__CORE__EXECUTOR: CeleryExecutor
     AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres/airflow
