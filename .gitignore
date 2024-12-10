@@ -310,3 +310,11 @@ GCP/striped-graph-440017-d7-79f99f8253bc.json
 *.dvc
 .dvc
 /*.dvc
+
+# Local credentials and Python caches
+.env
+application_default_credentials.json
+gcloud/
+service_key*.json
+striped-graph-*.json
+__pycache__/
