@@ -31,11 +31,17 @@ jobs:
           sudo apt-get install -y docker-compose
 
       - name: Initialize Airflow
+        env: &airflow_secrets
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+          _AIRFLOW_WWW_USER_PASSWORD: ${{ secrets.AIRFLOW_ADMIN_PASSWORD }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          AIRFLOW__SMTP__SMTP_PASSWORD: ${{ secrets.AIRFLOW__SMTP__SMTP_PASSWORD }}
         working-directory: ./pipeline/airflow
         run: |
           docker-compose up airflow-init
 
       - name: Start Airflow Services
+        env: *airflow_secrets
         working-directory: ./pipeline/airflow
         run: |
           docker-compose up -d
@@ -49,33 +55,40 @@ jobs:
 
       # Step 6: Set permissions for Airflow logs inside the container
       - name: Set permissions for Airflow logs
+        env: *airflow_secrets
         working-directory: ./pipeline/airflow
         run: |
           docker-compose exec -T --user root airflow-scheduler bash -c "chmod -R 777 /opt/airflow/logs/"
       - name: Wait for Airflow to Initialize
+        env: *airflow_secrets
         working-directory: ./pipeline/airflow
         run: |
           timeout 300 bash -c 'until docker-compose exec -T airflow-webserver curl -f http://localhost:5050/health; do sleep 10; done'
   
       # Step 9: Delete .pyc Files
       - name: Delete .pyc Files
+        env: *airflow_secrets
         working-directory: ./pipeline/airflow
         run: |
           docker-compose exec -T airflow-scheduler find /opt/airflow -name \*.pyc -delete
           docker-compose exec -T airflow-webserver find /opt/airflow -name \*.pyc -delete
       - name: List DAG Import Errors
+        env: *airflow_secrets
         working-directory: ./pipeline/airflow
         run: |
           docker-compose exec -T airflow-scheduler airflow dags list-import-errors
       - name: Show Airflow DAGs
+        env: *airflow_secrets
         working-directory: ./pipeline/airflow
         run: |
           docker-compose exec -T airflow-scheduler airflow dags list
       - name: Trigger Airflow DAG
+        env: *airflow_secrets
         working-directory: ./pipeline/airflow
         run: |
           docker-compose exec -T airflow-scheduler airflow dags trigger -r manual_$(date +%Y%m%d%H%M%S) Group10_DataPipeline_MLOps
       - name: Monitor DAG Execution
+        env: *airflow_secrets
         working-directory: ./pipeline/airflow
         run: |
           for i in {1..10}; do
@@ -92,5 +105,6 @@ jobs:
           done
       - name: Stop Airflow Services
         if: always()
+        env: *airflow_secrets
         working-directory: ./pipeline/airflow
         run: docker-compose down --volumes --rmi all

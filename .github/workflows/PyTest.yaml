@@ -28,7 +28,9 @@ jobs:
           pip install -r pipeline/requirements.txt
 
       # Step 4: Run tests and generate coverage report
-      - name: Run tests 
+      - name: Run tests
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: |
           pip install coverage
           coverage run -m pytest pipeline/airflow/tests --maxfail=2 --disable-warnings
