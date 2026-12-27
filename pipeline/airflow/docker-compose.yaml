@@ -69,9 +69,9 @@ x-airflow-common:
     AIRFLOW__API__AUTH_BACKENDS: 'airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session'
     AIRFLOW__SMTP__SMTP_HOST: smtp.gmail.com
     AIRFLOW__SMTP__SMTP_PORT: 587
-    AIRFLOW__SMTP__SMTP_USER: print.document.2@gmail.com
+    AIRFLOW__SMTP__SMTP_USER: ${SMTP_EMAIL:?Set SMTP_EMAIL}
     AIRFLOW__SMTP__SMTP_PASSWORD: ${AIRFLOW__SMTP__SMTP_PASSWORD:?Set AIRFLOW__SMTP__SMTP_PASSWORD}
-    AIRFLOW__SMTP__SMTP_MAIL_FROM: print.document.2@gmail.com
+    AIRFLOW__SMTP__SMTP_MAIL_FROM: ${SMTP_EMAIL:?Set SMTP_EMAIL}
     AIRFLOW__SMTP__SMTP_STARTTLS: "True" # Use TLS if required
     AIRFLOW__SMTP__SMTP_SSL: "False" # Use SSL if required
     AIRFLOW__SMTP__SMTP_TIMEOUT: 30

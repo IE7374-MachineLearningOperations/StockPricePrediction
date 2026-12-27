@@ -35,6 +35,7 @@ jobs:
           POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
           _AIRFLOW_WWW_USER_PASSWORD: ${{ secrets.AIRFLOW_ADMIN_PASSWORD }}
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          SMTP_EMAIL: ${{ secrets.SMTP_EMAIL }}
           AIRFLOW__SMTP__SMTP_PASSWORD: ${{ secrets.AIRFLOW__SMTP__SMTP_PASSWORD }}
         working-directory: ./pipeline/airflow
         run: |
